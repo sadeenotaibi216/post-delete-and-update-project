@@ -26,7 +26,7 @@ function Post() {
         }
 
         const result = await response.json();
-
+        console.log("hihihih");
         setPosts(result);
       } catch (error) {
         if (error.name === "AbortError") {
@@ -98,8 +98,9 @@ function Post() {
         console.error(error.message);
       });
   }
+
   function deletePost(postId) {
-    fetch(`https://jsonplaceholder.typicode.com/posts/${postId}`, {
+    fetch(`https://jsonplaceholder.typicode.com/users/1/posts/${postId}`, {
       method: "DELETE",
     })
       .then((response) => {
@@ -147,8 +148,8 @@ function Post() {
 
   function updatePost(event) {
     event.preventDefault();
-
-    fetch(`https://jsonplaceholder.typicode.com/posts/${editingPostId}`, {
+    console.log("editingPostId", editingPostId);
+    fetch(`https://jsonplaceholder.typicode.com/posts/1`, {
       method: "PUT",
 
       body: JSON.stringify({
