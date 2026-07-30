@@ -68,9 +68,23 @@ function Post() {
         return response.json();
       })
       .then((newPost) => {
+        let newId;
+
+        if (posts.length === 0) {
+          newId = 101;
+        } else {
+          const postIds = posts.map((post) => {
+            return post.id;
+          });
+
+          const largestId = Math.max(...postIds);
+
+          newId = largestId + 1;
+        }
+
         const postToAdd = {
           ...newPost,
-          id: Date.now(),
+          id: newId,
         };
 
         setPosts((previousPosts) => {
@@ -84,7 +98,6 @@ function Post() {
         console.error(error.message);
       });
   }
-
   function deletePost(postId) {
     fetch(`https://jsonplaceholder.typicode.com/posts/${postId}`, {
       method: "DELETE",
